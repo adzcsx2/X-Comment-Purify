@@ -1,5 +1,27 @@
-# Object file
-*.o
+# Node.js dependencies and logs
+node_modules/
+*.log
 
-# Ada Library Information
-*.ali
+# Local builds, release packages and Chrome signing keys
+/dist/
+*.zip
+*.crx
+*.pem
+
+# Browser tests and coverage
+/test-results/
+/playwright-report/
+/blob-report/
+/coverage/
+
+# Local settings and credentials
+.env
+.env.*
+!.env.example
+.vscode/
+.idea/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini

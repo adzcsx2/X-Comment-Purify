@@ -1,0 +1,63 @@
+/* Keep the row measurable so X can reposition the rest of its virtual list. */
+[data-xcp-hidden] {
+  height: 0 !important;
+  min-height: 0 !important;
+  overflow: hidden !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+[data-testid="chat-drawer-main"] {
+  anchor-name: --xcp-chat;
+}
+
+#xcp-toggle {
+  all: initial;
+  position: fixed;
+  z-index: 1000;
+  right: 102px;
+  bottom: 40px;
+  right: calc(anchor(--xcp-chat left, 8px) + 12px);
+  bottom: anchor(--xcp-chat center, 48px);
+  transform: translateY(50%);
+  width: 56px;
+  height: 56px;
+  display: grid;
+  place-items: center;
+  white-space: pre;
+  text-align: center;
+  font: 700 11px/13px Arial, sans-serif;
+  user-select: none;
+  border-radius: 50%;
+  cursor: pointer;
+  color: white;
+  background: #657786;
+  box-shadow: 0 3px 12px rgb(15 20 25 / 24%);
+  transition: background-color 120ms, filter 120ms;
+}
+
+#xcp-toggle:lang(zh) {
+  font: 600 12px/16px "PingFang SC", "Microsoft YaHei", sans-serif;
+  letter-spacing: 3px;
+  /* Balance the trailing letter spacing without widening the button. */
+  box-sizing: border-box;
+  padding-inline-start: 3px;
+}
+
+#xcp-toggle[aria-checked="true"] {
+  background: #1d9bf0;
+  box-shadow: 0 3px 12px rgb(29 155 240 / 38%);
+}
+
+#xcp-toggle:hover {
+  filter: brightness(0.92);
+}
+
+#xcp-toggle:active {
+  filter: brightness(0.82);
+}
+
+#xcp-toggle:focus-visible {
+  outline: 3px solid #1d9bf0;
+  outline-offset: 3px;
+}
